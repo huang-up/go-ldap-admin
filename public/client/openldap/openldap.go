@@ -19,6 +19,7 @@ type Dept struct {
 
 type User struct {
 	Name             string   `json:"name"`
+	UserPassword     string   `json:"userPassword"`
 	DN               string   `json:"dn"`
 	CN               string   `json:"cn"`
 	SN               string   `json:"sn"`
@@ -109,12 +110,13 @@ func GetAllUsers() (ret []*User, err error) {
 				continue
 			}
 			name := strings.Split(strings.Split(v.DN, ",")[0], "=")[1]
-			deptIds, err := GetUserDeptIds(v.DN)
+			deptIds, err := GetUserDeptIds(name, v.DN)
 			if err != nil {
 				return ret, err
 			}
 			ret = append(ret, &User{
 				Name:             name,
+				UserPassword:     v.GetAttributeValue("userPassword"),
 				DN:               v.DN,
 				CN:               v.GetAttributeValue("cn"),
 				SN:               v.GetAttributeValue("sn"),
@@ -135,12 +137,12 @@ func GetAllUsers() (ret []*User, err error) {
 }
 
 // GetUserDeptIds 获取用户所在的部门
-func GetUserDeptIds(udn string) (ret []string, err error) {
+func GetUserDeptIds(uid, vdn string) (ret []string, err error) {
 	// Construct query request
 	searchRequest := ldap.NewSearchRequest(
 		config.Conf.Ldap.BaseDN,                                     // This is basedn, we will start searching from this node.
 		ldap.ScopeWholeSubtree, ldap.NeverDerefAliases, 0, 0, false, // Here several parameters are respectively scope, derefAliases, sizeLimit, timeLimit,  typesOnly
-		fmt.Sprintf("(|(Member=%s)(uniqueMember=%s))", udn, udn), // This is Filter for LDAP query
+		fmt.Sprintf("(|(memberUid=%s)(uniqueMember=%s))", uid, vdn), // This is Filter for LDAP query
 		[]string{}, // Here are the attributes returned by the query, provided as an array. If empty, all attributes are returned
 		nil,
 	)

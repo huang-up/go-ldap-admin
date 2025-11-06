@@ -71,12 +71,12 @@ rate-limit:
 
 # email configuration
 email:
-  port: '465'
-  user: 'eryajf@163.com'
-  from: 'go-ldap-admin后台'
-  host: 'smtp.163.com'
+  port: "465"
+  user: "eryajf@163.com"
+  from: "go-ldap-admin后台"
+  host: "smtp.163.com"
   # is-ssl: true
-  pass: 'your password'
+  pass: "your password"
 
 # # ldap 配置
 ldap:
@@ -85,13 +85,13 @@ ldap:
   # ladp最大连接数设置
   max-conn: 10
   # ldap服务器基础DN
-  base-dn: "dc=eryajf,dc=net"
+  base-dn: "dc=zxkj,dc=com"
   # ldap管理员DN
-  admin-dn: "cn=admin,dc=eryajf,dc=net"
+  admin-dn: "cn=admin,dc=zxkj,dc=com"
   # ldap管理员密码
   admin-pass: "123456"
   # ldap用户OU
-  user-dn: "ou=people,dc=eryajf,dc=net"
+  user-dn: "ou=member,dc=zxkj,dc=com"
   # ldap用户初始默认密码
   user-init-password: "123456"
   # 是否允许更改分组DN
@@ -99,9 +99,9 @@ ldap:
   # 是否允许更改用户DN
   user-name-modify: false
   # 用户密码加密方式 默认为 ssha 还可指定为 clear(表示不加密)
-  user-password-encryption-type: "ssha"
+  user-password-encryption-type: "md5"
   # 默认邮箱后缀
-  default-email-suffix: "eryajf.net"
+  default-email-suffix: "zxkj.com"
 # 📢 即便用不到如下三段配置信息，也不要删除，否则会有一些奇怪的错误出现
 dingtalk:
   # 配置获取详细文档参考： http://ldapdoc.eryajf.net/pages/94f43a/

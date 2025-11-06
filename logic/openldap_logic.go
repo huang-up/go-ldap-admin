@@ -148,6 +148,7 @@ func (d OpenLdapLogic) SyncOpenLdapUsers(c *gin.Context, req any) (data any, rsp
 		// 入库
 		err = d.AddUsers(&model.User{
 			Username:      staff.Name,
+			Password:      staff.UserPassword,
 			Nickname:      staff.DisplayName,
 			GivenName:     staff.GivenName,
 			Mail:          staff.Mail,

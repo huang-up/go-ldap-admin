@@ -17,12 +17,15 @@ import (
 var (
 	Api           = &ApiController{}
 	Group         = &GroupController{}
+	Category      = &CategoryController{}
 	Menu          = &MenuController{}
 	Role          = &RoleController{}
 	User          = &UserController{}
 	OperationLog  = &OperationLogController{}
 	Base          = &BaseController{}
 	FieldRelation = &FieldRelationController{}
+	Item          = &ItemController{}
+	MyItem        = &MyItemController{}
 
 	validate = validator.New()
 	trans    ut.Translator

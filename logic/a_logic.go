@@ -21,6 +21,7 @@ var (
 	Api           = &ApiLogic{}
 	User          = &UserLogic{}
 	Group         = &GroupLogic{}
+	Category      = &CategoryLogic{}
 	Role          = &RoleLogic{}
 	Menu          = &MenuLogic{}
 	OperationLog  = &OperationLogLogic{}
