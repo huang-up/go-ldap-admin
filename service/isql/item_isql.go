@@ -15,6 +15,9 @@ func (s ItemService) List(req *request.ItemListReq) ([]*model.Item, error) {
 	if req.SearchText != "" {
 		db = db.Where("name LIKE ?", "%"+req.SearchText+"%").Or("url LIKE ?", "%"+req.SearchText+"%")
 	}
+	if req.IsBanner != nil {
+		db = db.Where("is_banner = ?", req.IsBanner)
+	}
 	err := db.Find(&list).Error
 	return list, err
 }
